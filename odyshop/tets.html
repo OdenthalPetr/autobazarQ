@@ -1,0 +1,451 @@
+```html
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rezervační systém</title>
+
+    <style>
+        /* ===== ZÁKLAD ===== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f7;
+            color: #222;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        main {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        /* ===== KARTY ===== */
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+        }
+
+        /* ===== FORMULÁŘ ===== */
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .reserve-btn {
+            background: #2563eb;
+            color: white;
+            width: 100%;
+        }
+
+        .reserve-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* ===== REZERVACE ===== */
+
+        .reservation {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #fafafa;
+        }
+
+        .reservation strong {
+            color: #2563eb;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ===== RESPONZIVITA ===== */
+
+        @media (max-width: 600px) {
+            main {
+                width: 95%;
+                margin-top: 15px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            header {
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Rezervační systém</h1>
+        <p>Jednoduchá online rezervace termínu</p>
+    </header>
+
+    <main>
+
+        <!-- FORMULÁŘ -->
+        <section class="card">
+            <h2>Nová rezervace</h2>
+
+            <form id="reservationForm">
+
+                <div class="form-group">
+                    <label for="name">Jméno a příjmení</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Jan Novák"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="jan@email.cz"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Služba</label>
+
+                    <select id="service" required>
+                        <option value="">-- Vyberte službu --</option>
+                        <option value="Konzultace">Konzultace</option>
+                        <option value="Servis">Servis</option>
+                        <option value="Schůzka">Schůzka</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Datum</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Čas</label>
+
+                    <select id="time" required>
+                        <option value="">-- Vyberte čas --</option>
+                        <option value="08:00">08:00</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                    </select>
+                </div>
+
+                <button class="reserve-btn" type="submit">
+                    Rezervovat termín
+                </button>
+
+                <div id="message" class="message"></div>
+
+            </form>
+        </section>
+
+
+        <!-- SEZNAM REZERVACÍ -->
+        <section class="card">
+            <h2>Moje rezervace</h2>
+
+            <div id="reservationList">
+                <!-- Rezervace se zobrazí pomocí JavaScriptu -->
+            </div>
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // Načtení rezervací z localStorage
+        let reservations =
+            JSON.parse(localStorage.getItem("reservations")) || [];
+
+
+        // Prvky formuláře
+        const form = document.getElementById("reservationForm");
+        const reservationList =
+            document.getElementById("reservationList");
+        const message =
+            document.getElementById("message");
+
+        const dateInput = document.getElementById("date");
+
+
+        // Nastavení minimálního data na dnešek
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.min = today;
+
+
+        // Zobrazení rezervací
+        function displayReservations() {
+
+            reservationList.innerHTML = "";
+
+            if (reservations.length === 0) {
+
+                reservationList.innerHTML =
+                    "<p>Zatím nemáte žádné rezervace.</p>";
+
+                return;
+            }
+
+
+            reservations.forEach((reservation, index) => {
+
+                const div = document.createElement("div");
+
+                div.className = "reservation";
+
+                div.innerHTML = `
+                    <p>
+                        <strong>${reservation.name}</strong>
+                    </p>
+
+                    <p>
+                        E-mail: ${reservation.email}
+                    </p>
+
+                    <p>
+                        Služba: ${reservation.service}
+                    </p>
+
+                    <p>
+                        Datum: ${reservation.date}
+                    </p>
+
+                    <p>
+                        Čas: ${reservation.time}
+                    </p>
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteReservation(${index})">
+                        Zrušit rezervaci
+                    </button>
+                `;
+
+                reservationList.appendChild(div);
+            });
+        }
+
+
+        // Kontrola obsazeného termínu
+        function isTimeAvailable(date, time) {
+
+            return !reservations.some(function(reservation) {
+
+                return reservation.date === date &&
+                       reservation.time === time;
+
+            });
+        }
+
+
+        // Přidání rezervace
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            // Načtení hodnot
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const service =
+                document.getElementById("service").value;
+
+            const date =
+                document.getElementById("date").value;
+
+            const time =
+                document.getElementById("time").value;
+
+
+            // Kontrola obsazenosti
+            if (!isTimeAvailable(date, time)) {
+
+                showMessage(
+                    "Tento termín je již obsazený.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // Vytvoření rezervace
+            const newReservation = {
+
+                name: name,
+                email: email,
+                service: service,
+                date: date,
+                time: time
+
+            };
+
+
+            // Přidání do pole
+            reservations.push(newReservation);
+
+
+            // Uložení do localStorage
+            localStorage.setItem(
+                "reservations",
+                JSON.stringify(reservations)
+            );
+
+
+            // Aktualizace seznamu
+            displayReservations();
+
+
+            // Vymazání formuláře
+            form.reset();
+
+
+            // Zpráva
+            showMessage(
+                "Rezervace byla úspěšně vytvořena.",
+                "success"
+            );
+        });
+
+
+        // Zobrazení zprávy
+        function showMessage(text, type) {
+
+            message.textContent = text;
+
+            message.className =
+                "message " + type;
+
+            message.style.display = "block";
+
+
+            setTimeout(function() {
+
+                message.style.display = "none";
+
+            }, 3000);
+        }
+
+
+        // Smazání rezervace
+        function deleteReservation(index) {
+
+            if (confirm("Opravdu chcete rezervaci zrušit?")) {
+
+                reservations.splice(index, 1);
+
+
+                localStorage.setItem(
+                    "reservations",
+                    JSON.stringify(reservations)
+                );
+
+
+                displayReservations();
+            }
+        }
+
+
+        // První zobrazení
+        displayReservations();
+
+    </script>
+
+</body>
+</html>
+```

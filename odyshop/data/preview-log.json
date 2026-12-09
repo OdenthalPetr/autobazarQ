@@ -1,0 +1,16 @@
+[
+    {
+        "id": "69a1771ebefb8",
+        "timestamp": "2026-02-27 11:51:10",
+        "name": "KTM EXC 450",
+        "email": "dominik.rousa@student.spsezatec.cz",
+        "phone": "+4501522525",
+        "car_id": 3,
+        "message": "",
+        "ip": "78.111.114.50",
+        "user_agent": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/145.0.0.0 Safari\/537.36",
+        "status": "in_progress",
+        "assigned_admin": "Bobik",
+        "status_updated": "2026-02-27 11:53:21"
+    }
+]

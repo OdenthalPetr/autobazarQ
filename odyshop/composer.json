@@ -1,0 +1,18 @@
+{
+    "name": "odenthal-car-garage",
+    "description": "A website for the Odenthal car garage.",
+    "type": "project",
+    "require": {
+        "php": "^7.4 || ^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Odenthal\\": "src/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

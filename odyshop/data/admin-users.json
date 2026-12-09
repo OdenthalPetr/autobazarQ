@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "email": "a@a.eu",
+        "password_hash": "$2y$10$v8P3vj7L9UkUUqOoJaIYAeW0TvC0\/8keFOSdBackJwGpQx\/FynqJq",
+        "name": "Admin",
+        "role": "admin",
+        "permissions": {
+            "manage_cars": true,
+            "manage_users": true,
+            "view_statistics": true,
+            "manage_contacts": true,
+            "manage_bookings": true,
+            "manage_previews": true
+        },
+        "created_at": "2026-01-01 00:00:00",
+        "last_login": "2026-04-15 10:25:32",
+        "active": true
+    },
+    {
+        "id": 2,
+        "email": "a@a.cz",
+        "password_hash": "$2y$10$iIu\/u2BLJ16Tk2ee\/rLmFuvqJfU4UYaGg284Rq5NmpDAh\/UWOUOnq",
+        "name": "Bobik",
+        "role": "admin",
+        "permissions": {
+            "manage_cars": true,
+            "manage_users": true,
+            "view_statistics": true,
+            "manage_contacts": true,
+            "manage_bookings": true,
+            "manage_previews": true
+        },
+        "created_at": "2026-02-27 11:52:24",
+        "last_login": "2026-05-21 21:30:46",
+        "active": true
+    },
+    {
+        "id": 3,
+        "email": "vduchek@gmail.com",
+        "password_hash": "$2y$10$hCW4rRjpcCRA7aPWFDw3EuradwSn7i\/GGzjx3g43N2a4OzRxzYsWy",
+        "name": "Duchek",
+        "role": "editor",
+        "permissions": {
+            "manage_cars": true,
+            "manage_users": false,
+            "view_statistics": false,
+            "manage_contacts": true,
+            "manage_bookings": true,
+            "manage_previews": true
+        },
+        "created_at": "2026-03-02 10:02:03",
+        "last_login": null,
+        "active": true
+    }
+]

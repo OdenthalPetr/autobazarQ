@@ -1,0 +1,95 @@
+{
+    "2026-12-02": {
+        "total": 2,
+        "unique_ips": [
+            "::1"
+        ],
+        "pages": {
+            "\/%c3%b6dyshop\/": 2
+        },
+        "devices": {
+            "desktop": 1,
+            "mobile": 0,
+            "tablet": 0
+        },
+        "browsers": {
+            "chrome": 1
+        },
+        "hours": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "referers": [],
+        "countries": [],
+        "cities": []
+    },
+    "2026-12-09": {
+        "total": 3,
+        "unique_ips": [
+            "::1"
+        ],
+        "pages": {
+            "\/%c3%b6dyshop\/": 1,
+            "\/odyshop\/": 2
+        },
+        "devices": {
+            "desktop": 1,
+            "mobile": 0,
+            "tablet": 0
+        },
+        "browsers": {
+            "chrome": 1
+        },
+        "hours": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "referers": [],
+        "countries": [],
+        "cities": []
+    }
+}
